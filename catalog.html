@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Confira o catálogo de scooters elétricas e acessórios da RX Mobilidade.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catálogo | RX Mobilidade">
+  <meta property="og:description" content="Conheça os modelos disponíveis na RX Mobilidade.">
+  <meta property="og:image" content="assets/moto.jfif">
+  <title>Catálogo | RX Mobilidade Elétrica</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="script.js" defer></script>
+  <script src="products.js" defer></script>
+  <script src="catalog-page.js" defer></script>
+</head>
+<body class="catalog-page">
+  <a class="skip-link" href="#catalogo">Pular para o catálogo</a>
+  <header class="site-header is-scrolled" id="topo">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="RX Mobilidade — início"><img src="assets/logo.png" alt="Logo RX Mobilidade"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir menu"><span></span><span></span></button>
+      <nav class="navigation" id="primary-navigation" aria-label="Navegação principal">
+        <a href="catalog.html">Catálogo</a><a href="index.html#sobre">A loja</a><a href="index.html#contato">Contato</a>
+        <a class="nav-cta" href="https://wa.me/message/3YJ4QPPL6SRSH1" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="catalogo" class="catalog-page-main">
+    <div class="page-width">
+      <header class="catalog-page-heading" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-mark"></span> Catálogo RX</p>
+        <h1>Encontre seu próximo <em>meio de chegar.</em></h1>
+        <p>Conheça os modelos disponíveis na loja e fale com nossa equipe para confirmar estoque e condições.</p>
+      </header>
+      <div class="catalog-filters">
+        <label>Categoria<select id="category-filter"><option value="all">Todas</option><option value="Scooter">Scooter</option><option value="Bike elétrica">Bike elétrica</option><option value="Patinete">Patinete</option><option value="Acessórios">Acessórios</option></select></label>
+        <label>Ordenar por<select id="sort-filter"><option value="featured">Destaques</option><option value="power-asc">Menor potência</option><option value="power-desc">Maior potência</option></select></label>
+      </div>
+      <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+    </div>
+  </main>
+  <a class="whatsapp-float" href="https://wa.me/message/3YJ4QPPL6SRSH1" target="_blank" rel="noopener noreferrer" aria-label="Entre em contato pelo WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.87c0 2.09.55 4.13 1.59 5.93L.12 24l6.36-1.67a11.9 11.9 0 0 0 5.61 1.43h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.46-8.4Z"/></svg>
+  </a>
+</body>
+</html>
