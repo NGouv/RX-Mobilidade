@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Administração | RX Mobilidade</title>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <main class="admin-login" id="login-view">
+    <a class="admin-login-brand" href="/" aria-label="Voltar ao site RX Mobilidade">
+      <img src="/assets/logo.png" alt="RX Mobilidade">
+      <span>Área administrativa</span>
+    </a>
+    <form id="login-form" class="admin-panel login-panel">
+      <p class="admin-eyebrow">Acesso restrito</p>
+      <h1>Bem-vindo à <em>RX.</em></h1>
+      <p class="admin-muted">Entre com a conta administrativa autorizada.</p>
+      <label>E-mail<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>Senha<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+      <button class="admin-button admin-button-primary" type="submit">Entrar no painel <span aria-hidden="true">↗</span></button>
+      <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <div class="admin-shell" id="app-view" hidden>
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="/" aria-label="RX Mobilidade — site público">
+        <img src="/assets/logo.png" alt="">
+        <span><strong>RX</strong><small>ADMINISTRAÇÃO</small></span>
+      </a>
+      <nav class="admin-navigation" aria-label="Menu administrativo">
+        <button type="button" class="is-current" data-view="dashboard"><span aria-hidden="true">◈</span> Visão geral</button>
+        <button type="button" data-view="products"><span aria-hidden="true">▣</span> Produtos</button>
+        <button type="button" data-view="reviews"><span aria-hidden="true">☆</span> Avaliações</button>
+        <button type="button" data-view="settings"><span aria-hidden="true">⚙</span> Configurações</button>
+      </nav>
+      <div class="admin-sidebar-bottom">
+        <a href="/" target="_blank" rel="noopener noreferrer">Abrir site público <span aria-hidden="true">↗</span></a>
+        <button type="button" id="logout-button">Sair da conta</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div><p class="admin-eyebrow" id="admin-store-name">RX MOBILIDADE ELÉTRICA</p><h1 id="page-title">Visão geral</h1></div>
+        <span class="admin-user" id="admin-user"></span>
+      </header>
+      <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+      <div class="admin-loading" id="admin-loading" hidden>Carregando dados...</div>
+
+      <section class="admin-view is-visible" id="view-dashboard">
+        <div class="admin-stat-grid">
+          <article class="admin-stat"><span>Produtos ativos</span><strong id="stat-products">—</strong><small>modelos publicados no catálogo</small></article>
+          <article class="admin-stat"><span>Em destaque</span><strong id="stat-featured">—</strong><small>modelos na página inicial</small></article>
+          <article class="admin-stat"><span>Avaliações ativas</span><strong id="stat-reviews">—</strong><small>depoimentos exibidos no site</small></article>
+        </div>
+        <div class="admin-panel dashboard-welcome">
+          <p class="admin-eyebrow">Painel RX</p>
+          <h2>Seu catálogo, <em>sob controle.</em></h2>
+          <p class="admin-muted">Cadastre produtos, organize imagens e mantenha as avaliações e informações do site atualizadas.</p>
+          <button type="button" class="admin-button admin-button-primary" data-open-view="products">Gerenciar produtos <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section class="admin-view" id="view-products">
+        <div class="admin-section-heading">
+          <div><p class="admin-eyebrow">CATÁLOGO PÚBLICO</p><h2>Produtos</h2></div>
+          <button type="button" class="admin-button admin-button-primary" id="new-product-button">+ Cadastrar produto</button>
+        </div>
+        <div class="admin-toolbar">
+          <label class="admin-search">Buscar produto<input id="product-search" type="search" placeholder="Nome ou modelo"></label>
+          <label>Categoria<select id="product-category-filter"><option value="">Todas</option></select></label>
+          <label>Disponibilidade<select id="product-status-filter"><option value="">Todas</option><option value="published">Publicados</option><option value="inactive">Desativados</option><option value="available">Disponíveis</option><option value="unavailable">Indisponíveis</option></select></label>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Produto</th><th>Categoria</th><th>Status</th><th>Destaque</th><th>Ações</th></tr></thead>
+            <tbody id="products-table-body"></tbody>
+          </table>
+          <p class="admin-empty" id="products-empty" hidden>Nenhum produto encontrado.</p>
+        </div>
+        <div class="admin-panel admin-editor" id="product-editor" hidden>
+          <div class="admin-section-heading">
+            <div><p class="admin-eyebrow">CADASTRO DE PRODUTO</p><h2 id="product-editor-title">Novo produto</h2></div>
+            <button type="button" class="admin-icon-button" id="close-product-editor" aria-label="Fechar editor">×</button>
+          </div>
+          <div class="admin-tabs" role="tablist" aria-label="Etapas do produto">
+            <button type="button" class="is-current" data-product-tab="main">1. Principal</button>
+            <button type="button" data-product-tab="price">2. Preço</button>
+            <button type="button" data-product-tab="images">3. Imagens</button>
+            <button type="button" data-product-tab="specs">4. Especificações</button>
+            <button type="button" data-product-tab="highlights">5. Destaques</button>
+            <button type="button" data-product-tab="differentials">6. Diferenciais</button>
+          </div>
+          <form id="product-form">
+            <div class="product-pane is-visible" data-product-pane="main">
+              <div class="admin-form-grid">
+                <label>Nome do produto<input name="name" required maxlength="120" placeholder="X13 Elétrica"></label>
+                <label>Slug da URL<input name="slug" required maxlength="100" placeholder="x13-eletrica-1000w"></label>
+                <label>Categoria<input name="category" required maxlength="80" placeholder="Scooter"></label>
+                <label>Modelo<input name="model" required maxlength="120" placeholder="X13"></label>
+                <label>Potência<input name="power" maxlength="80" placeholder="1000W"></label>
+                <label>Condição<input name="condition" maxlength="80" placeholder="0 km"></label>
+                <label>Classificação<input name="classification" maxlength="120" placeholder="Autopropelido"></label>
+                <label>Ordem no catálogo<input name="sort_order" type="number" step="1" value="0"></label>
+                <label class="admin-field-wide">Descrição curta<textarea name="short_description" rows="2" maxlength="500"></textarea></label>
+                <label class="admin-field-wide">Descrição completa<textarea name="description" rows="4" maxlength="5000"></textarea></label>
+              </div>
+              <div class="admin-checkbox-row">
+                <label><input name="is_available" type="checkbox" checked> Disponível</label>
+                <label><input name="is_active" type="checkbox" checked> Publicado no catálogo</label>
+                <label><input name="is_featured" type="checkbox"> Em destaque na página inicial</label>
+              </div>
+            </div>
+            <div class="product-pane" data-product-pane="price">
+              <div class="admin-form-grid">
+                <label>Preço de venda<input name="sale_price" type="number" min="0" step="0.01" placeholder="Ex.: 8990"></label>
+                <label>Texto alternativo<input name="price_text" maxlength="100" value="Consulte" placeholder="Consulte"></label>
+                <label>Parcelamento máximo<input name="installments_max" type="number" min="0" max="60" step="1" value="18"></label>
+                <label>Texto no card do catálogo<input name="catalog_payment_text" maxlength="200" placeholder="Até 18x no cartão, Pix ou dinheiro."></label>
+                <label>Link de WhatsApp personalizado<input name="whatsapp_url" type="url" maxlength="500" placeholder="https://wa.me/..."></label>
+                <label class="admin-field-wide">Cores disponíveis <small>Uma opção por linha</small><textarea name="colors_text" rows="3" placeholder="Preto&#10;Vermelho&#10;Consulte cores"></textarea></label>
+                <label class="admin-field-wide">Formas de pagamento <small>Uma opção por linha</small><textarea name="payments_text" rows="4" placeholder="Cartão em até 18x&#10;Pix&#10;Dinheiro"></textarea></label>
+                <label class="admin-field-wide">Observações comerciais<textarea name="commercial_notes" rows="3" maxlength="1000"></textarea></label>
+                <label class="admin-check"><input name="show_price" type="checkbox"> Exibir preço numérico no site</label>
+              </div>
+            </div>
+            <div class="product-pane" data-product-pane="images">
+              <div class="admin-form-grid">
+                <label class="admin-field-wide">Texto alternativo padrão<input name="image_alt" maxlength="300" placeholder="Scooter elétrica X13"></label>
+                <label class="admin-field-wide admin-upload">Enviar imagens<input id="product-images-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><small>JPG, PNG, WebP ou AVIF. Máximo de 5 MB por imagem.</small></label>
+              </div>
+              <div id="product-image-gallery" class="admin-image-gallery"></div>
+              <p class="admin-muted">Escolha a imagem principal e use as setas para ordenar a galeria.</p>
+            </div>
+            <div class="product-pane" data-product-pane="specs">
+              <p class="admin-muted">Adicione apenas as especificações conhecidas. Os nomes são livres para permitir novos campos futuramente.</p>
+              <div id="specification-list" class="admin-repeat-list"></div>
+              <button type="button" class="admin-button admin-button-secondary" id="add-specification">+ Adicionar especificação</button>
+            </div>
+            <div class="product-pane" data-product-pane="highlights">
+              <p class="admin-muted">Adicione benefícios exibidos na página individual do produto.</p>
+              <div id="highlight-list" class="admin-repeat-list"></div>
+              <button type="button" class="admin-button admin-button-secondary" id="add-highlight">+ Adicionar destaque</button>
+            </div>
+            <div class="product-pane" data-product-pane="differentials">
+              <label>Título da seção<input name="differentiators_title" maxlength="150" value="Por que escolher"></label>
+              <p class="admin-muted">Os itens são numerados automaticamente na página do produto.</p>
+              <div id="differential-list" class="admin-repeat-list"></div>
+              <button type="button" class="admin-button admin-button-secondary" id="add-differential">+ Adicionar diferencial</button>
+            </div>
+            <p class="admin-form-message" id="product-form-message" role="status" aria-live="polite"></p>
+            <div class="admin-form-actions">
+              <button type="button" class="admin-button admin-button-secondary" id="cancel-product-editor">Cancelar</button>
+              <button type="submit" class="admin-button admin-button-primary" id="save-product-button">Salvar produto</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="admin-view" id="view-reviews">
+        <div class="admin-section-heading">
+          <div><p class="admin-eyebrow">EXPERIÊNCIAS RX</p><h2>Avaliações</h2></div>
+          <button type="button" class="admin-button admin-button-primary" id="new-review-button">+ Cadastrar avaliação</button>
+        </div>
+        <div class="admin-toolbar">
+          <label class="admin-search">Buscar avaliação<input id="review-search" type="search" placeholder="Nome ou comentário"></label>
+          <label>Status<select id="review-status-filter"><option value="">Todas</option><option value="active">Ativas</option><option value="inactive">Desativadas</option></select></label>
+        </div>
+        <div class="admin-review-list" id="review-list"></div>
+        <p class="admin-empty" id="reviews-empty" hidden>Nenhuma avaliação encontrada.</p>
+        <form class="admin-panel admin-review-editor" id="review-editor" hidden>
+          <div class="admin-section-heading">
+            <div><p class="admin-eyebrow">DEPOIMENTO DE CLIENTE</p><h2 id="review-editor-title">Nova avaliação</h2></div>
+            <button type="button" class="admin-icon-button" id="close-review-editor" aria-label="Fechar editor">×</button>
+          </div>
+          <div class="admin-form-grid">
+            <label>Nome do cliente<input name="customer_name" required maxlength="120"></label>
+            <label>Nota<select name="rating"><option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option><option value="2">2 estrelas</option><option value="1">1 estrela</option></select></label>
+            <label class="admin-field-wide">Comentário<textarea name="comment" rows="4" maxlength="5000" required></textarea></label>
+            <label>Data informada<input name="review_date" maxlength="200" placeholder="Ex.: 3 dias atrás"></label>
+          </div>
+          <label class="admin-check"><input name="is_active" type="checkbox" checked> Exibir no site</label>
+          <p class="admin-form-message" id="review-form-message" role="status" aria-live="polite"></p>
+          <div class="admin-form-actions">
+            <button type="button" class="admin-button admin-button-secondary" id="cancel-review-editor">Cancelar</button>
+            <button type="submit" class="admin-button admin-button-primary" id="save-review-button">Salvar avaliação</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-view" id="view-settings">
+        <div class="admin-section-heading"><div><p class="admin-eyebrow">IDENTIDADE RX</p><h2>Configurações gerais</h2></div></div>
+        <form class="admin-panel settings-form" id="settings-form">
+          <label>Nome da loja<input name="store_name" maxlength="500"></label>
+          <label>Link padrão do WhatsApp<input name="whatsapp_url" type="url" maxlength="500"></label>
+          <label>Texto padrão de pagamento<input name="catalog_payment_text" maxlength="200"></label>
+          <label>Parcelamento máximo<input name="installments_max" type="number" min="0" max="60"></label>
+          <p class="admin-form-message" id="settings-form-message" role="status" aria-live="polite"></p>
+          <div class="admin-form-actions"><button type="submit" class="admin-button admin-button-primary" id="save-settings-button">Salvar configurações</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

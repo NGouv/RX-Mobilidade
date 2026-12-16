@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="responsive.css">
   <script src="script.js" defer></script>
   <script src="products.js" defer></script>
+  <script src="product-card.js" defer></script>
   <script src="catalog-page.js" defer></script>
 </head>
 <body class="catalog-page">
@@ -43,7 +44,7 @@
         <label>Categoria<select id="category-filter"><option value="all">Todas</option><option value="Scooter">Scooter</option><option value="Bike elétrica">Bike elétrica</option><option value="Patinete">Patinete</option><option value="Acessórios">Acessórios</option></select></label>
         <label>Ordenar por<select id="sort-filter"><option value="featured">Destaques</option><option value="power-asc">Menor potência</option><option value="power-desc">Maior potência</option></select></label>
       </div>
-      <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+      <div class="product-list has-multiple catalog-grid" id="catalog-grid" aria-live="polite"></div>
     </div>
   </main>
   <a class="whatsapp-float" href="https://wa.me/message/3YJ4QPPL6SRSH1" target="_blank" rel="noopener noreferrer" aria-label="Entre em contato pelo WhatsApp">

@@ -595,7 +595,6 @@ body { font-size: 16px; --muted: #b5b5b5; }
 .faq-list summary { min-height: 64px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: #ededed; font-size: 16px; list-style: none; }
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-list summary span { color: var(--gold); font-size: 20px; }
-.faq-list details[open] summary span { transform: rotate(45deg); }
 .faq-list details p { margin: -4px 36px 18px 0; color: #b5b5b5; font-size: 15px; }
 .instagram-section { background: #080808; }
 .instagram-heading { width: min(1240px, calc(100% - 96px)); margin: auto; min-height: 150px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }

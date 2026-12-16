@@ -1,67 +1,37 @@
-window.RX_PRODUCTS = [
-  {
-    slug: "x13-1000w",
-    name: "X13",
-    label: "1000W",
-    category: "Scooter",
-    power: 1000,
-    autonomy: "Até 60 km",
-    maxSpeed: "Consulte",
-    battery: "60V 25Ah",
-    rechargeTime: "6 horas",
-    maxLoad: "Consulte",
-    weight: "Consulte",
-    tire: "Consulte",
-    colors: ["Consulte cores"],
-    price: "Consulte",
-    photos: ["assets/moto.jfif"],
-    description: "Scooter elétrica X13 1000W.",
-    callout: "Até 18x no cartão, Pix ou dinheiro.",
-    image: "assets/moto.jfif",
-    imageAlt: "Scooter elétrica X13",
-    whatsapp: "https://wa.me/message/3YJ4QPPL6SRSH1"
-  },
-  {
-    slug: "x13-eletrica-1000w",
-    name: "X13 Elétrica",
-    label: "1000W",
-    category: "Scooter",
-    power: 1000,
-    autonomy: "Até 60 km",
-    maxSpeed: "Consulte",
-    battery: "60V 25Ah",
-    rechargeTime: "6 horas",
-    maxLoad: "Consulte",
-    weight: "Consulte",
-    tire: "Consulte",
-    colors: ["Consulte cores"],
-    price: "Consulte",
-    photos: ["assets/moto2.jpg"],
-    description: "Scooter elétrica X13 com motor 1000W.",
-    callout: "Até 18x no cartão, Pix ou dinheiro.",
-    image: "assets/moto2.jpg",
-    imageAlt: "Scooter elétrica X13 na loja",
-    condition: "0 km",
-    classification: "Autopropelido",
-    highlights: [
-      "Zero gasolina",
-      "Zero IPVA",
-      "Zero CNH",
-      "Design moderno",
-      "Bateria removível",
-      "Conforto para duas pessoas"
-    ],
-    specifications: [
-      { name: "Motor", value: "1000W" },
-      { name: "Autonomia", value: "Até 60 km (varia conforme uso)" },
-      { name: "Velocidade", value: "Até 32 km/h (limitada)" },
-      { name: "Bateria", value: "Lítio removível" },
-      { name: "Freios", value: "Disco dianteiro e traseiro" },
-      { name: "Iluminação", value: "Full LED" },
-      { name: "Capacidade", value: "Até 150 kg" },
-      { name: "Nota fiscal", value: "Acompanha" },
-      { name: "Garantia", value: "Consulte condições com a equipe" }
-    ],
-    whatsapp: "https://wa.me/message/3YJ4QPPL6SRSH1"
+window.RX_PRODUCTS = [];
+window.RX_SETTINGS = {};
+
+function applyRxPublicSettings(settings) {
+  const destination = settings.whatsapp_url;
+  if (typeof destination !== "string" || !destination) return;
+  let base;
+  try {
+    base = new URL(destination);
+  } catch {
+    return;
   }
-];
+  if (base.protocol !== "https:" || !["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(base.hostname)) return;
+  document.querySelectorAll('a[href^="https://wa.me/"],a[href^="https://api.whatsapp.com/"],a[href^="https://web.whatsapp.com/"]').forEach((link) => {
+    const original = new URL(link.href);
+    const message = original.searchParams.get("text");
+    const updated = new URL(base);
+    if (message) updated.searchParams.set("text", message);
+    link.href = updated.toString();
+  });
+}
+
+window.loadRxProducts = async function ({ featuredOnly = false } = {}) {
+  const query = featuredOnly ? "?featured=true" : "";
+  const response = await fetch(`/api/products${query}`, { headers: { Accept: "application/json" } });
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.error || "Não foi possível carregar o catálogo.");
+  }
+  if (!Array.isArray(result.products)) {
+    throw new Error("A resposta do catálogo está em formato inválido.");
+  }
+  window.RX_PRODUCTS = result.products;
+  window.RX_SETTINGS = result.settings || {};
+  applyRxPublicSettings(window.RX_SETTINGS);
+  return window.RX_PRODUCTS;
+};
