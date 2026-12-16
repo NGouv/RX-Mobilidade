@@ -574,3 +574,128 @@ body { overflow-x: hidden; }
     height:380px !important;
   }
 }
+
+.reviews-viewport {
+  width:100%;
+  margin-top:38px;
+  padding:0;
+  overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+}
+.reviews-track {
+  width:max-content;
+  display:flex;
+  flex-wrap:nowrap;
+  gap:0;
+  animation:reviews-continuous 180s linear infinite;
+  will-change:transform;
+}
+.review-group {
+  display:flex;
+  flex:0 0 auto;
+  align-items:stretch;
+  gap:18px;
+  padding-right:18px;
+}
+.review-card {
+  width:330px;
+  flex:0 0 330px;
+  height:auto;
+  min-height:220px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  border:1px solid rgba(212,175,55,.24);
+  border-radius:8px;
+  background:linear-gradient(145deg,#191919,#111);
+}
+.review-card:hover {
+  border-color:rgba(212,175,55,.65);
+}
+.review-author {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.review-avatar {
+  width:46px;
+  height:46px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(212,175,55,.55);
+  border-radius:50%;
+  background:#242016;
+  color:var(--gold);
+  font:600 21px/1 var(--serif);
+}
+.review-author > div {
+  min-width:0;
+}
+.review-author strong {
+  display:block;
+  overflow-wrap:anywhere;
+  font-size:14px;
+}
+.review-author .review-stars {
+  display:block;
+  margin-top:4px;
+  color:var(--gold);
+  letter-spacing:2px;
+  font-size:14px;
+}
+.review-card p {
+  height:auto;
+  margin:0;
+  overflow:visible;
+  color:#d0d0d0;
+  font-size:14px;
+  line-height:1.65;
+  display:block;
+}
+.reviews-viewport:hover .reviews-track,
+.reviews-viewport:focus-within .reviews-track {
+  animation-play-state:paused;
+}
+@keyframes reviews-continuous {
+  to { transform:translateX(-50%); }
+}
+
+@media (max-width:1024px) {
+  .reviews-viewport { margin-top:32px; }
+}
+
+@media (max-width:540px) {
+  .reviews-viewport {
+    margin-top:28px;
+  }
+  .review-group {
+    gap:12px;
+    padding-right:12px;
+  }
+  .review-card {
+    width:min(85vw,320px);
+    flex-basis:min(85vw,320px);
+    min-height:0;
+    padding:20px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .reviews-viewport {
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .reviews-viewport::-webkit-scrollbar {
+    display:none;
+  }
+  .reviews-track {
+    animation:none;
+    will-change:auto;
+  }
+  .review-group[aria-hidden="true"] {
+    display:none;
+  }
+}
