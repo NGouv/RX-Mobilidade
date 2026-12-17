@@ -8,8 +8,9 @@ if (productList) {
         productList.innerHTML = '<p class="product-empty">Catálogo em atualização. Conheça os modelos disponíveis diretamente com nossa equipe.</p>';
         return;
       }
-      productList.classList.toggle("has-multiple", products.length > 1);
-      productList.innerHTML = products.map((product, index) => window.renderProductCard(product, index)).join("");
+      const featuredProducts = products.slice(0, 6);
+      productList.classList.toggle("has-multiple", featuredProducts.length > 1);
+      productList.innerHTML = featuredProducts.map((product, index) => window.renderProductCard(product, index)).join("");
       productList.querySelectorAll("[data-reveal]").forEach((item) => item.classList.add("is-visible"));
     })
     .catch((error) => {
