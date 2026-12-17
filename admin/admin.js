@@ -582,14 +582,15 @@ async function toggleReview(id) {
 
 $("#login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const button = $("button[type='submit']", event.currentTarget);
+  const form = event.currentTarget;
+  const button = $("button[type='submit']", form);
   const message = $("#login-message");
   setBusy(button, true, "Verificando...");
   message.textContent = "";
   try {
-    const credentials = Object.fromEntries(new FormData(event.currentTarget).entries());
+    const credentials = Object.fromEntries(new FormData(form).entries());
     const session = await api("/api/admin?action=login", { method: "POST", body: credentials });
-    event.currentTarget.reset();
+    form.reset();
     await showApp(session.email);
   } catch (error) {
     setFormMessage(message, error.message);
