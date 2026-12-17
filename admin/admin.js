@@ -47,7 +47,19 @@ async function api(path, options = {}) {
       result = { error: "O servidor retornou uma resposta inválida." };
     }
   }
-  if (!response.ok) throw new Error(result.error || "A solicitação não foi concluída.");
+  if (!response.ok) {
+    const diagnostic = result.diagnostic;
+    const hasSafeDiagnostic = diagnostic
+      && Number.isInteger(diagnostic.supabaseStatus)
+      && diagnostic.supabaseStatus >= 100
+      && diagnostic.supabaseStatus <= 599
+      && typeof diagnostic.code === "string"
+      && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(diagnostic.code);
+    const message = result.error || "A solicitação não foi concluída.";
+    throw new Error(hasSafeDiagnostic
+      ? `${message} (Supabase HTTP ${diagnostic.supabaseStatus}; código ${diagnostic.code})`
+      : message);
+  }
   return result;
 }
 

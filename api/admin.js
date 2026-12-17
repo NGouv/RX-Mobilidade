@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import {
+  assertAdminAccount,
   clearSessionCookie,
   getRequestUrl,
   getSupabaseConfig,
@@ -30,6 +31,12 @@ function requestBody(request) {
   return request.body;
 }
 
+function getSafeAuthErrorCode(payload) {
+  const code = [payload?.code, payload?.error_code, payload?.error]
+    .find((value) => typeof value === "string" && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(value));
+  return code || "unspecified";
+}
+
 async function login(request, response) {
   requireMethod(request, ["POST"]);
   requireSameOrigin(request);
@@ -45,11 +52,42 @@ async function login(request, response) {
     headers: { apikey: config.anonKey, "Content-Type": "application/json" },
     body: JSON.stringify({ email, password })
   });
-  const session = await authResponse.json();
-  if (!authResponse.ok) throw new HttpError(401, "E-mail ou senha incorretos.");
-  if (session.user?.app_metadata?.role !== "admin" || !session.user?.email_confirmed_at) {
-    throw new HttpError(403, "Esta conta não tem permissão administrativa.");
+  let session;
+  try {
+    session = await authResponse.json();
+  } catch {
+    if (authResponse.ok) {
+      throw new HttpError(502, "O serviço de autenticação retornou uma resposta inválida.");
+    }
+    session = null;
   }
+  if (!authResponse.ok) {
+    const diagnostic = {
+      supabaseStatus: authResponse.status,
+      code: getSafeAuthErrorCode(session)
+    };
+    const diagnosticResponse = process.env.RX_ADMIN_AUTH_DIAGNOSTICS === "true"
+      ? { diagnostic }
+      : {};
+    console.warn("RX admin Supabase Auth login rejected", diagnostic);
+    if (authResponse.status === 429) {
+      return response.status(429).json({
+        error: "Muitas tentativas de login. Aguarde antes de tentar novamente.",
+        ...diagnosticResponse
+      });
+    }
+    if (authResponse.status >= 500) {
+      return response.status(502).json({
+        error: "O serviço de autenticação está temporariamente indisponível.",
+        ...diagnosticResponse
+      });
+    }
+    return response.status(401).json({
+      error: "E-mail ou senha incorretos.",
+      ...diagnosticResponse
+    });
+  }
+  assertAdminAccount(session.user);
   if (!session.access_token) throw new HttpError(502, "O serviço de autenticação não retornou uma sessão válida.");
   const maxAge = Math.min(Number(session.expires_in) || 3600, 3600);
   setSessionCookie(response, request, session.access_token, maxAge);
