@@ -232,9 +232,36 @@ function setProductMetadata(product, modelName, photos) {
   updateMeta('meta[name="description"]', description.slice(0, 160));
   updateMeta('meta[property="og:title"]', `${modelName} — RX Mobilidade`);
   updateMeta('meta[property="og:description"]', description.slice(0, 160));
+  const canonicalUrl = new URL("/produto.html", window.location.origin);
+  canonicalUrl.searchParams.set("slug", product.slug);
+  let canonicalLink = document.querySelector('link[rel="canonical"]');
+  if (!canonicalLink) {
+    canonicalLink = document.createElement("link");
+    canonicalLink.rel = "canonical";
+    document.head.append(canonicalLink);
+  }
+  canonicalLink.href = canonicalUrl.toString();
+  updateMeta('meta[property="og:url"]', canonicalUrl.toString());
   if (photos[0]?.url) {
     updateMeta('meta[property="og:image"]', new URL(photos[0].url, window.location.href).toString());
   }
+  document.querySelector("#product-structured-data")?.remove();
+  const structuredData = document.createElement("script");
+  structuredData.id = "product-structured-data";
+  structuredData.type = "application/ld+json";
+  const productData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: modelName,
+    description: description.slice(0, 5000),
+    category: product.category,
+    brand: { "@type": "Brand", name: "RX Mobilidade" }
+  };
+  if (photos.length) {
+    productData.image = photos.map((photo) => new URL(photo.url, window.location.href).toString());
+  }
+  structuredData.textContent = JSON.stringify(productData);
+  document.head.append(structuredData);
 }
 
 function renderSpecificationGrid(product) {
@@ -268,9 +295,7 @@ function renderPaymentSection(product) {
     .filter((payment) => isUsefulSpecification(payment)))];
   const paymentSummaryCandidate = payments.length ? "" : displayText(product.callout);
   const paymentSummary = isUsefulSpecification(paymentSummaryCandidate) ? paymentSummaryCandidate : "";
-  const commercialNotesCandidate = displayText(product.commercial_notes);
-  const commercialNotes = isUsefulSpecification(commercialNotesCandidate) ? commercialNotesCandidate : "";
-  if (!payments.length && !paymentSummary && !commercialNotes) return "";
+  if (!payments.length && !paymentSummary) return "";
 
   return `
     <section class="detail-payment" aria-labelledby="detail-payment-title">
@@ -278,7 +303,6 @@ function renderPaymentSection(product) {
       ${payments.length
         ? `<ul class="detail-payment-options">${payments.map((payment) => `<li>${escapeDetailText(payment)}</li>`).join("")}</ul>`
         : paymentSummary ? `<p class="detail-payment-summary">${escapeDetailText(paymentSummary)}</p>` : ""}
-      ${commercialNotes ? `<p class="detail-commercial-notes">${escapeDetailText(commercialNotes)}</p>` : ""}
     </section>
   `;
 }

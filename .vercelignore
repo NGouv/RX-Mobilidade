@@ -1,1 +1,4 @@
 supabase/grant-admin-role.sql
+supabase/
+scripts/
+tests/

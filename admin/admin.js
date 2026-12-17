@@ -73,7 +73,7 @@ function showToast(message, isError = false) {
 
 function setFormMessage(element, message, isError = true) {
   element.textContent = message;
-  element.style.color = isError ? "#f0a08d" : "#8bd5a0";
+  element.classList.toggle("is-success", !isError);
 }
 
 function setBusy(button, busy, label) {

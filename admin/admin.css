@@ -147,6 +147,7 @@ button { color:inherit; }
   color:#f0a08d;
   font-size:12px;
 }
+.admin-form-message.is-success { color:#8bd5a0; }
 .admin-shell {
   min-height:100vh;
   display:grid;

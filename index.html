@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#080808">
     <meta name="description" content="Conheça a RX Mobilidade: scooters elétricas com bateria de lítio, garantia e pagamento facilitado pelo WhatsApp.">
+    <link rel="canonical" href="https://rx-mobilidade.vercel.app/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://rx-mobilidade.vercel.app/">
     <meta property="og:title" content="RX Mobilidade — Luz sobre o escuro">
     <meta property="og:description" content="Performance, estilo e liberdade sobre duas rodas. Conheça a X13 1000W.">
-    <meta property="og:image" content="assets/moto.jfif">
+    <meta property="og:image" content="https://rx-mobilidade.vercel.app/assets/moto.jfif">
+    <meta property="og:image:alt" content="Scooter elétrica disponível na RX Mobilidade">
     <title>RX Mobilidade — Scooters elétricas</title>
-    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,7 +28,7 @@
     <header class="site-header" id="topo">
       <div class="header-inner">
         <a class="brand" href="#topo" aria-label="RX Mobilidade — início">
-          <img src="assets/logo.png" width="1268" height="1240" alt="Logo RX Mobilidade">
+          <img src="assets/logo.webp" width="1268" height="1240" alt="Logo RX Mobilidade">
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir menu">
           <span></span><span></span>
@@ -44,9 +47,9 @@
     <main id="conteudo">
       <section class="hero" aria-labelledby="hero-title">
         <picture class="hero-picture">
-          <source media="(orientation: landscape)" srcset="assets/hero1.png">
-          <source media="(max-width: 767px)" srcset="assets/hero-celular1.png">
-          <img class="hero-bg" src="assets/hero1.png" alt="Scooter elétrica RX em ambiente escuro" fetchpriority="high">
+          <source media="(orientation: landscape)" srcset="assets/hero1.webp">
+          <source media="(max-width: 767px)" srcset="assets/hero-celular1.webp">
+          <img class="hero-bg" src="assets/hero1.webp" width="1672" height="941" alt="Scooter elétrica RX em ambiente escuro" fetchpriority="high" decoding="async">
         </picture>
         <div class="hero-content page-width">
           <p class="eyebrow hero-eyebrow"><span class="eyebrow-mark"></span> Scooters elétricas</p>
@@ -99,8 +102,8 @@
 
       <section class="about section-space" id="sobre" aria-labelledby="about-title">
         <picture class="about-picture" aria-hidden="true">
-          <source media="(max-width: 768px)" srcset="assets/sobre-celular.png">
-          <img src="assets/sobre.png" alt="" loading="lazy">
+          <source media="(max-width: 768px)" srcset="assets/sobre-celular.webp">
+          <img src="assets/sobre.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
         </picture>
         <div class="about-shade"></div>
         <div class="page-width about-layout">
@@ -117,10 +120,13 @@
       <section class="testimonials section-space" aria-labelledby="testimonials-title">
         <div class="page-width reviews-heading">
           <div><p class="eyebrow"><span class="eyebrow-mark"></span> Experiências RX</p><h2 id="testimonials-title">Quem já chegou <em>mais longe.</em></h2></div>
-          <div class="reviews-score"><strong id="google-rating">5,0 ★★★★★</strong><span id="reviews-count">32 avaliações nesta lista</span><a class="button button-outline" href="https://www.google.com/maps/place/Rx+mobilidade/@-24.0074,-46.4227,17z/data=!4m16!1m9!3m8!1s0x94ce1ddefbd1cac3:0xf0d84be4b762da16!2sRx+mobilidade!8m2!3d-24.0072573!4d-46.4224339!9m1!1b1!16s%2Fg%2F11_1mszs2v" target="_blank" rel="noopener noreferrer">Ver todas no Google <span class="arrow" aria-hidden="true">↗</span></a></div>
+          <div class="reviews-score"><strong id="google-rating" aria-live="polite">—</strong><span id="reviews-count">Carregando avaliações...</span><a class="button button-outline" href="https://www.google.com/maps/place/Rx+mobilidade/@-24.0074,-46.4227,17z/data=!4m16!1m9!3m8!1s0x94ce1ddefbd1cac3:0xf0d84be4b762da16!2sRx+mobilidade!8m2!3d-24.0072573!4d-46.4224339!9m1!1b1!16s%2Fg%2F11_1mszs2v" target="_blank" rel="noopener noreferrer">Ver todas no Google <span class="arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="page-width">
-          <div class="reviews-viewport"><div class="reviews-track" id="reviews-track" aria-live="off"></div></div>
+          <div class="reviews-viewport">
+            <div class="reviews-track" id="reviews-track" aria-live="off" aria-busy="true"></div>
+            <p class="reviews-status" id="reviews-status" role="status" aria-live="polite">Carregando avaliações...</p>
+          </div>
         </div>
       </section>
 
@@ -168,7 +174,7 @@
       </section>
 
       <section class="cinema-strip" aria-label="Seu próximo caminho começa aqui">
-        <img src="assets/fundo 1.png" width="1200" height="600" alt="Scooter elétrica na rua" loading="lazy">
+        <img src="assets/fundo 1.webp" width="1672" height="941" alt="Scooter elétrica em uma via urbana" loading="lazy" decoding="async">
         <div class="cinema-copy" data-reveal>
           <p>Seu próximo caminho<br><em>começa aqui.</em></p>
           <span>Facilitamos pra você sair com sua elétrica hoje. Até 18x no cartão, Pix ou dinheiro.</span>
@@ -180,7 +186,7 @@
     <footer class="site-footer">
       <div class="page-width footer-grid">
         <div class="footer-brand-block">
-          <a class="footer-brand" href="#topo" aria-label="RX Mobilidade — voltar ao início"><img src="assets/logo.png" width="1268" height="1240" alt="RX Mobilidade" loading="lazy"></a>
+          <a class="footer-brand" href="#topo" aria-label="RX Mobilidade — voltar ao início"><img src="assets/logo.webp" width="1268" height="1240" alt="RX Mobilidade" loading="lazy" decoding="async"></a>
           <p class="footer-mantra">Luz sobre o escuro.<br><span>Liberdade sobre duas rodas.</span></p>
           <div class="footer-apps" aria-label="Links sociais">
             <a href="https://wa.me/message/3YJ4QPPL6SRSH1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L.1 24l6.3-1.7a12 12 0 0 0 5.6 1.4C18.6 23.7 24 18.4 24 11.9c0-3.2-1.3-6.2-3.5-8.4Z"/></svg></a>

@@ -131,3 +131,29 @@ if (batteryStrip) {
     batteryStrip.querySelectorAll("[data-count]").forEach(countOnce);
   }
 }
+
+if (window.location.pathname === "/" || window.location.pathname.endsWith("/index.html")) {
+  const structuredData = document.createElement("script");
+  structuredData.type = "application/ld+json";
+  structuredData.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Store",
+    name: "RX Mobilidade",
+    url: "https://rx-mobilidade.vercel.app/",
+    image: "https://rx-mobilidade.vercel.app/assets/hero1.webp",
+    logo: "https://rx-mobilidade.vercel.app/assets/logo.webp",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Praça Tufi Nami, 706",
+      addressLocality: "Praia Grande",
+      addressRegion: "SP",
+      postalCode: "11701-500",
+      addressCountry: "BR"
+    },
+    sameAs: [
+      "https://www.instagram.com/rx.mobilidadeeletrica/",
+      "https://www.google.com/maps/place/Rx+mobilidade/@-24.0074,-46.4227,17z/"
+    ]
+  });
+  document.head.append(structuredData);
+}
